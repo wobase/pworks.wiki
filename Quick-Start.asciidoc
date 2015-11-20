@@ -115,28 +115,28 @@
     <!-- start -->
     <?xml version="1.0" encoding="UTF-8"?>
     <!-- top 元素application, 定义了应用的名称， 以及应用默认调用的action -->
-    <application id=“myapp-api" default-action="restful">
-        <!--
+    <application id="myapp-api" default-action="restful">
+        
+        <!-- 
         globals 块可以包含0..n 个global元素，每个元素定义一个全局变量的名称和对应的值
-        此处定义的全局变量，主要方便在filter，result, 和action中使用和调整
-        -->
+        此处定义的全局变量，主要方便在filter，result, 和action中使用和调整 
+         -->
          <globals>
-              <!--
-              <global name=“global_var” value=“global_value”>
-             -->
+              <!-- <global name="global_var” value="global_value”> -->
          </globals>
     
-        <!--
+        
+        <!-- 
         过滤器用于为指定的action统一添加前置处理或者后置处理功能
         i. 如果过滤器的type设置为global， 则表示该过滤器应用于全部的action
         ii. 在过滤的type设置为global时，可以添加exclude子元素，排除个别的action
         iii. 另外，也可以在action的子元素filter中，单独指定action需要使用的过滤器ID
-        iv. 过滤器可以包含parameter子元素，用于设定一些在过滤器中用到的，需要在部署时更改的配置信息
+        iv. 过滤器可以包含parameter子元素，用于设定一些在过滤器中用到的，需要在部署时更改的配置信息 
         -->
         <filters>
              <filter id="data-filter" class="pworks.mvc.filter.CachedHttpInputFilter" type="global">
                   <!--
-                  <parameter key="messageFilePath" value="conf/common_error_messages.php"/-->
+                  <parameter key="messageFilePath" value="conf/common_error_messages.php"/>
                   <parameter key="useMessagePack" value="TRUE"/>
                   -->
               </filter>
@@ -171,11 +171,11 @@
             <!--
             Stat接口为此次示例要实现的action, 下面xml定义是按照命名约定书写的简化形式，
             其等价于下面如下的完整定义形式
-            <action id=“Stat” class=“action.StatAction”>
-                <result id=“succ”/>
+            <action id="Stat” class="action.StatAction”>
+                <result id="succ”/>
             </action>
             -->               
-            <action id=“Stat"/>
+            <action id="Stat"/>
         </actions>
     
     </application>
