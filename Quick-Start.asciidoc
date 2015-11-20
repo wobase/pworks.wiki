@@ -34,8 +34,10 @@
     i. 加载应用级的配置文件  \pworks.xml
     i. 根据请求，执行相应的action \action\*Action.class.php
 
-该文件的具体内容如下：
+该文
+件的具体内容如下：
 
+```php
     <?php
     // ~~~ start ~~~
     // 可选，此行在开发阶段，有助于显示更多的错误信息
@@ -60,7 +62,7 @@
 
     // ~~~ end ~~~
     ?>
-
+```
 3. pworks框架的设置文件  \pworks.inc.php 的功能如下：
     i. 设置应用名称
     i. 设置框架主要部件的缓存方案
@@ -68,6 +70,7 @@
 
 该文件具体内容如下：
 
+```php
     <?php
     // ~~~ start ~~~
     # ##################################
@@ -104,9 +107,11 @@
 
     // ~~~ end ~~~
     ?>
+```
 
 4. action的配置文件 \pworks.xml用于设置每个action的与具体实现的映射关系，具体的内容及说明如下：
 
+```xml
     <!-- start -->
     <?xml version="1.0" encoding="UTF-8"?>
     <!-- top 元素application, 定义了应用的名称， 以及应用默认调用的action -->
@@ -175,10 +180,11 @@
     
     </application>
     <!-- end -->
-
+```
 
 5. 静态URL规则配置文件 /.htaccess, 这里提供的是基于apache的URL rewrite rule， 具体内容如下：
 
+```ini
     # ~~~ start ~~~
     Options +FollowSymLinks
     RewriteEngine On
@@ -186,10 +192,11 @@
     
     RewriteRule ^(\w+)\.json$ index\.php\?action=restful&url=$1 [QSA,L]
     # ~~~ end ~~~
-
+```
 
 6. 服务接口 /action/StatAction.class.php 
 
+```php
     <?php
     require_once('pworks/mvc/action/BaseAction.class.php');
     
@@ -248,3 +255,4 @@
         }
     }
     ?>
+```
